@@ -1,6 +1,6 @@
 # Testing-Project-Kelompok-4
 
-Anggota:
+Anggota Kelompok:
 - **Ratu Anazilah** (Ketua)
 - **Naila Alya Fahriza**
 - **Dean Danendra Athaya Electra**
