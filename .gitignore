@@ -1,20 +1,24 @@
 # Data pribadi (Nama & NIM)
 identitas.txt
+identitas.xlsx
+AI_Use_Declaration*
 
 # Secrets / API key
 .env
-keys/*
-!keys/.gitkeep
+.env.*
+4_keys/*
+!4_keys/.gitkeep
+!4_keys/.env.example
+*.postman_environment.json
 
 # Dependencies
 node_modules/
 venv/
 __pycache__/
 
-# Hasil testing
+# Output mentah tool 
 test-results/
 playwright-report/
-Reports/
 
 # Driver
 chromedriver
