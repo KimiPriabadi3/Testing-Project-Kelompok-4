@@ -1,0 +1,55 @@
+{
+  "info": {
+    "_postman_id": "68417787-b2ca-4c4d-872e-44e6cd4d332c",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922903",
+    "_collection_link": "https://go.postman.co/collection/60922903-68417787-b2ca-4c4d-872e-44e6cd4d332c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A3-02",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Collections tidak kosong\", function () {",
+              "    pm.expect(pm.response.json().collections).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Setiap koleksi punya handle dan title\", function () {",
+              "    pm.response.json().collections.forEach(function (c) {",
+              "        pm.expect(c.handle).to.be.a(\"string\").and.not.empty;",
+              "        pm.expect(c.title).to.be.a(\"string\").and.not.empty;",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://erigostore.co.id/collections.json",
+          "protocol": "https",
+          "host": [
+            "erigostore",
+            "co",
+            "id"
+          ],
+          "path": [
+            "collections.json"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "info": {
+    "_postman_id": "af53d87b-2d15-455b-9c52-7344de39aa3b",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922903",
+    "_collection_link": "https://go.postman.co/collection/60922903-af53d87b-2d15-455b-9c52-7344de39aa3b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A3-04",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Ada produk berjudul kaos\", function () {",
+              "    const products = pm.response.json().resources.results.products;",
+              "    const cocok = products.filter(p => p.title.toLowerCase().includes(\"kaos\"));",
+              "    pm.expect(cocok).to.not.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://erigostore.co.id/search/suggest.json?q=kaos",
+          "protocol": "https",
+          "host": [
+            "erigostore",
+            "co",
+            "id"
+          ],
+          "path": [
+            "search",
+            "suggest.json"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "kaos"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

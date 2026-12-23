@@ -1,0 +1,55 @@
+{
+  "info": {
+    "_postman_id": "3a333e63-85eb-4183-b297-81a977fa89ca",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922903",
+    "_collection_link": "https://go.postman.co/collection/60922903-3a333e63-85eb-4183-b297-81a977fa89ca?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A3-05",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Hasil produk kosong\", function () {",
+              "    pm.expect(pm.response.json().resources.results.products).to.be.an(\"array\").that.is.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://erigostore.co.id/search/suggest.json?q=xyzqwe123",
+          "protocol": "https",
+          "host": [
+            "erigostore",
+            "co",
+            "id"
+          ],
+          "path": [
+            "search",
+            "suggest.json"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "xyzqwe123"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

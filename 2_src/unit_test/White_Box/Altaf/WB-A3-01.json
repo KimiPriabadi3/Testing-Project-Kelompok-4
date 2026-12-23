@@ -1,0 +1,45 @@
+{
+  "info": {
+    "_postman_id": "480cba79-9648-4c92-88fa-0cde868e4fe7",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922903",
+    "_collection_link": "https://go.postman.co/collection/60922903-480cba79-9648-4c92-88fa-0cde868e4fe7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "WB-A3-01",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404 Not Found\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://erigostore.co.id/products/produk-tidak-ada-123.js",
+          "protocol": "https",
+          "host": [
+            "erigostore",
+            "co",
+            "id"
+          ],
+          "path": [
+            "products",
+            "produk-tidak-ada-123.js"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
